@@ -3,7 +3,7 @@
 Provides support for SMTP AUTH within qpsmtpd transactions, see [RFC 2222](http://www.faqs.org/rfcs/rfc2222.html) and [RFC 2554](http://www.faqs.org/rfcs/rfc2554.html) for more details.
 
 # USAGE
-This code is automatically loaded by [Qpsmtpd::SMTP](https://github.com/qpsmtpd-dev/qpsmtpd-dev/blob/master/lib/Qpsmtpd/SMTP.pm) only if a plugin providing one of the defined "Auth Hooks" is loaded. The only time this can happen is if the client process employs the EHLO command to initiate the SMTP session. If the client uses HELO, the AUTH command is not available and this module isn't even loaded.
+This code is automatically loaded by [Qpsmtpd::SMTP](https://github.com/smtpd/qpsmtpd/blob/master/lib/Qpsmtpd/SMTP.pm) only if a plugin providing one of the defined "Auth Hooks" is loaded. The only time this can happen is if the client process employs the EHLO command to initiate the SMTP session. If the client uses HELO, the AUTH command is not available and this module isn't even loaded.
 
 # Plugin Design
 An authentication plugin can bind to one or more auth hooks or bind to all of them at once. See "Multiple Hook Behavior" for more details.
@@ -25,15 +25,15 @@ authfunction()
 
 The plugin must provide an authentication function which is part of the register_hook call. That function will receive the following six parameters when called:
 
-1. **$self**- A [Qpsmtpd::Plugin](https://github.com/qpsmtpd-dev/qpsmtpd-dev/blob/master/lib/Qpsmtpd/PLugin.pm) object, which can be used, for example, to emit log entries or to send responses to the remote SMTP client.
-2. **$transaction** - A [Qpsmtpd::Transaction](https://github.com/qpsmtpd-dev/qpsmtpd-dev/blob/master/lib/Qpsmtpd/Transaction.pm) object which can be used to examine information about the current SMTP session like the remote IP address.
+1. **$self**- A [Qpsmtpd::Plugin](https://github.com/smtpd/qpsmtpd/blob/master/lib/Qpsmtpd/PLugin.pm) object, which can be used, for example, to emit log entries or to send responses to the remote SMTP client.
+2. **$transaction** - A [Qpsmtpd::Transaction](https://github.com/smtpd/qpsmtpd/blob/master/lib/Qpsmtpd/Transaction.pm) object which can be used to examine information about the current SMTP session like the remote IP address.
 3. **$mechanism** - The lower-case name of the authentication mechanism requested by the client; either "plain", "login", or "cram-md5".
 4. **$user** - Whatever the remote SMTP client sent to identify the user (may be bare name or fully qualified e-mail address).
 5. **$clearPassword** - If the particular authentication method supports unencrypted passwords (currently PLAIN and LOGIN), which will be the plaintext password sent by the remote SMTP client.
 6. **$hashPassword** - An encrypted form of the remote user's password, using the MD-5 algorithm (see also the $ticket parameter).
 7. **$ticket** - This is the cryptographic challenge which was sent to the client as part of a CRAM-MD5 transaction. Since the MD-5 algorithm is one-way, the same $ticket value must be used on the backend to compare with the encrypted password sent in $hashPassword.
 
-Plugins should perform whatever checking they want and then return one of the following values (taken from [Qpsmtpd::Constants](https://github.com/qpsmtpd-dev/qpsmtpd-dev/blob/master/lib/Qpsmtpd/Transaction.pm)):
+Plugins should perform whatever checking they want and then return one of the following values (taken from [Qpsmtpd::Constants](https://github.com/smtpd/qpsmtpd/blob/master/lib/Qpsmtpd/Transaction.pm)):
 
 * **OK** - If the authentication has succeeded, the plugin can return this value and all subsequently registered hooks will be skipped.
 * **DECLINED** - If the authentication has failed, but any additional plugins should be run, this value will be returned. If none of the registered plugins succeed, the overall authentication will fail. Normally an auth plugin should return this value for all cases which do not succeed (so that another auth plugin can have a chance to authenticate the user).
