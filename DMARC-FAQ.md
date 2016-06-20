@@ -26,7 +26,7 @@ DMARC is so close to 100% reliable that we can safely use it to reject invalid m
 
 ### Email Senders & Receivers
 
-I wrote this DMARC plugin because a handful of spammers in China were sending spam from my @tnpi.net domain. Despite having strict SPF records published, I was getting the bounces from well known mailers like Gmail and Yahoo. I learned of DMARC, [hacked DKIM signing into my DKIM plugin](https://github.com/qpsmtpd-dev/qpsmtpd-dev/commit/b8df80d3), and published DMARC records. Within a day, I ceased getting bounce messages and instead get DMARC reports of the messages that Google, Yahoo, Microsoft, and AOL blocked on my behalf.
+I wrote this DMARC plugin because a handful of spammers in China were sending spam from my @tnpi.net domain. Despite having strict SPF records published, I was getting the bounces from well known mailers like Gmail and Yahoo. I learned of DMARC, [hacked DKIM signing into my DKIM plugin](https://github.com/smtpd/qpsmtpd/commit/b8df80d3), and published DMARC records. Within a day, I ceased getting bounce messages and instead get DMARC reports of the messages that Google, Yahoo, Microsoft, and AOL blocked on my behalf.
 
 ***
 
